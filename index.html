@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown</title>
+
+<style>
+  
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #FAF68F, #8FC1FA);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+  }
+
+
+  .container {
+    background: #EAB481;
+    padding: 170px 180px;      
+    border-radius: 20px;     
+    box-shadow: 0 0 30px rgba(0,0,0,0.45);
+    text-align: center;
+    max-width: 450px;        
+    width: 95%;
+  }
+
+
+  h1 {
+    margin: 0 0 20px;
+    font-size: 32px;         
+    letter-spacing: 1px;
+  }
+
+
+  input[type="date"] {
+    width: 240px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 25px;
+    outline: none;
+  }
+
+
+  button {
+    background: linear-gradient(90deg, #2ED162, #86E4A5);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;      
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  button:hover {
+    background: linear-gradient(90deg, #3757F6, #3757F6);
+    transform: scale(1.05);
+  }
+
+
+  #result {
+    margin-top: 30px;
+    font-size: 22px;
+    font-weight: bold;
+    min-height: 26px;
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>BIRTHDAY COUNTDOWN</h1>
+    <input type="date" id="eventDate">
+    <br>
+    <button onclick="findDays()">Find Days</button>
+    <div id="result"></div>
+  </div>
+
+<script>
+function findDays() {
+  const dateInput = document.getElementById('eventDate').value;
+  const result = document.getElementById('result');
+
+  if (!dateInput) {
+    result.textContent = "Please select a date.";
+    return;
+  }
+
+  const today = new Date();
+  const target = new Date(dateInput + "T00:00:00");
+  const diffTime = target.getTime() - today.setHours(0,0,0,0);
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) {
+    result.textContent = "That date has already passed.";
+  } else if (diffDays === 0) {
+    result.textContent = "The birthday is today!";
+  } else {
+    result.textContent = diffDays + " days are left until your birthday!";
+  }
+}
+</script>
+</body>
+</html>
